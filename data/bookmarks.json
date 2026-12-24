@@ -301,7 +301,7 @@
         {"name": "Hurricane Electric", "url": "https://bgp.he.net/", "blurb": "ASN & BGP Toolkit", "kind": "infra"},
         {"name": "bgp.tools", "url": "https://bgp.tools/", "blurb": "ASN Ownership & Prefix Lookups", "kind": "infra"},
         {"name": "RIPE Database", "url": "https://apps.db.ripe.net/db-web-ui/query", "blurb": "Whois Database", "kind": "infra"},
-        {"name": "CDN Finder", "url": "https://tools.cdnplanet.com/", "blurb": "Identify Which CDNs a Website Uses", "formerly": ["https://www.cdnplanet.com/blog/", "https://www.cdnplanet.com/tools/cdnfinder/"], "kind": "infra", "exposure": "active"},
+        {"name": "GitHub - cisagov/findcdn", "url": "https://github.com/cisagov/findcdn", "blurb": "Identify Which CDNs a Domain Uses", "formerly": ["https://www.cdnplanet.com/blog/", "https://www.cdnplanet.com/tools/cdnfinder/"], "kind": "tool", "exposure": "active"},
         {"name": "GitHub - m0rtem/CloudFail", "url": "https://github.com/m0rtem/CloudFail", "blurb": "Unmask IPs Hidden Behind Cloudflare", "kind": "tool", "exposure": "active"}
       ]},
       {"name": "DNS & Infrastructure Pivoting", "emoji": "🕸️", "about": "passive DNS, certificate transparency, and domain permutation/typosquat tools", "kind": "infra", "roles": ["hunter", "dfir", "actor", "fraud"], "links": [
