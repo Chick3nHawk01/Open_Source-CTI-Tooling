@@ -301,7 +301,7 @@
         {"name": "Hurricane Electric", "url": "https://bgp.he.net/", "blurb": "ASN & BGP Toolkit", "kind": "infra"},
         {"name": "bgp.tools", "url": "https://bgp.tools/", "blurb": "ASN Ownership & Prefix Lookups", "kind": "infra"},
         {"name": "RIPE Database", "url": "https://apps.db.ripe.net/db-web-ui/query", "blurb": "Whois Database", "kind": "infra"},
-        {"name": "CDN Finder", "url": "https://www.cdnplanet.com/tools/", "blurb": "Identify Which CDNs a Website Uses", "formerly": ["https://www.cdnplanet.com/blog/", "https://www.cdnplanet.com/tools/cdnfinder/"], "kind": "infra", "exposure": "active"},
+        {"name": "CDN Finder", "url": "https://tools.cdnplanet.com/", "blurb": "Identify Which CDNs a Website Uses", "formerly": ["https://www.cdnplanet.com/blog/", "https://www.cdnplanet.com/tools/cdnfinder/"], "kind": "infra", "exposure": "active"},
         {"name": "GitHub - m0rtem/CloudFail", "url": "https://github.com/m0rtem/CloudFail", "blurb": "Unmask IPs Hidden Behind Cloudflare", "kind": "tool", "exposure": "active"}
       ]},
       {"name": "DNS & Infrastructure Pivoting", "emoji": "🕸️", "about": "passive DNS, certificate transparency, and domain permutation/typosquat tools", "kind": "infra", "roles": ["hunter", "dfir", "actor", "fraud"], "links": [
@@ -374,7 +374,7 @@
         {"name": "FIRST", "url": "https://www.first.org/cvss/calculator/4-0", "blurb": "CVSS v4.0 Calculator"},
         {"name": "0day \"In the Wild\"", "url": "https://docs.google.com/spreadsheets/d/1lkNJ0uQwbeC1ZTRrxdtuPLCIl7mlUreoKfSIgajnSyY/view#gid=0", "blurb": "Tracked 0-Day Exploitation Spreadsheet"},
         {"name": "Full Disclosure", "url": "https://seclists.org/fulldisclosure/", "blurb": "Public Vulnerability Disclosure Mailing List"},
-        {"name": "Mappings Explorer", "url": "https://center-for-threat-informed-defense.github.io/mappings-explorer/external/kev", "blurb": "CISA KEV Mapped to ATT&CK", "formerly": ["https://center-for-threat-informed-defense.github.io/mappings-explorer/external/kev/"]},
+        {"name": "Mappings Explorer", "url": "https://ctid.mitre.org/projects/prioritize-known-exploited-vulnerabilties/", "blurb": "CISA KEV Mapped to ATT&CK", "formerly": ["https://center-for-threat-informed-defense.github.io/mappings-explorer/external/kev/"]},
         {"name": "endoflife.date", "url": "https://endoflife.date/", "blurb": "EOL Dates for Software & OS Versions"},
         {"name": "CISA SSVC", "url": "https://www.cisa.gov/ssvc-calculator", "blurb": "Decision-Tree Calculator for Patch Priority"},
         {"name": "VulnCheck KEV", "url": "https://www.vulncheck.com/kev", "blurb": "Broader Exploited-Vulnerability Catalog (free account)"},
@@ -448,7 +448,7 @@
         {"name": "Fabric", "url": "https://www.blackstork.io/", "blurb": "Report Automation as Code"},
         {"name": "ThreatNote", "url": "https://threatnote.io/", "blurb": "Intelligence Requirement Tracking"},
         {"name": "ICD 203", "url": "https://www.odni.gov/files/documents/ICD/ICD-203.pdf", "blurb": "Analytic Standards & Confidence Language"},
-        {"name": "Heuer", "url": "https://www.cia.gov/resources/csi/static/Pyschology-of-Intelligence-Analysis.pdf", "blurb": "Psychology of Intelligence Analysis (PDF)", "formerly": ["https://archive.org/details/psychologyofinte00heue"]},
+        {"name": "Heuer", "url": "https://www.govinfo.gov/content/pkg/GOVPUB-PREX3-PURL-LPS20028/pdf/GOVPUB-PREX3-PURL-LPS20028.pdf", "blurb": "Psychology of Intelligence Analysis (PDF)", "formerly": ["https://archive.org/details/psychologyofinte00heue"]},
         {"name": "SANS", "url": "https://www.sans.org/posters/cti-cheat-sheet-v1/", "blurb": "CTI Cheat Sheet"},
         {"name": "SANS FOR578", "url": "https://www.sans.org/cyber-security-courses/cyber-threat-intelligence/", "blurb": "Cyber Threat Intelligence Course Outline"},
         {"name": "TΞLΞMΞTRY", "url": "https://t3l3m3try.medium.com/cyber-threat-intelligence-communication-reporting-techniques-75ec41a0a098", "blurb": "CTI Communication & Reporting Techniques"},
