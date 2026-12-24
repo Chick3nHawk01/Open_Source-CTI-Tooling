@@ -1,66 +1,71 @@
 #!/usr/bin/env python3
-"""Lightweight link checker for cti-bookmarks.html.
+"""Check every bookmark URL. Exits 1 only if a page is clearly gone.
 
-Many CTI sites block automated clients (403/429). Treat those as inconclusive,
-not definitely dead. Prefer fixing clear 404/DNS failures.
+Many CTI sites block automated clients, so 403, 429, timeouts and similar are
+reported as "check by hand", never as dead.
 """
 from __future__ import annotations
 
 import concurrent.futures
-import re
+import json
+import socket
 import ssl
+import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-BOOKMARKS = ROOT / "cti-bookmarks.html"
+DATA = Path(__file__).resolve().parents[1] / "data" / "bookmarks.json"
 UA = {
     "User-Agent": (
-        "Mozilla/5.0 (compatible; OpenSourceCTIBookmarks-LinkCheck/1.0; "
+        "Mozilla/5.0 (compatible; OpenSourceCTIBookmarks-LinkCheck/2.0; "
         "+https://github.com/Chick3nHawk01/Open_Source-CTI-Tooling)"
     )
 }
+GONE = {404, 410}
 
 
-def urls_from_bookmarks() -> list[str]:
-    text = BOOKMARKS.read_text(encoding="utf-8", errors="replace")
-    found = re.findall(r'HREF="(https?://[^"]+)"', text, flags=re.I)
-    return sorted(set(found))
+def urls() -> list[str]:
+    pillars = json.loads(DATA.read_text(encoding="utf-8"))["pillars"]
+    return sorted({l["url"] for p in pillars for c in p["categories"] for l in c["links"]})
 
 
-def check(url: str) -> tuple[str, int | str, str]:
-    ctx = ssl.create_default_context()
+def fetch(url: str, method: str) -> tuple[str, str]:
+    """Return (status, detail), where status is ok, gone or unsure."""
     try:
-        req = urllib.request.Request(url, method="HEAD", headers=UA)
-        with urllib.request.urlopen(req, timeout=12, context=ctx) as resp:
-            return url, resp.status, "ok"
-    except Exception:
-        try:
-            req = urllib.request.Request(url, method="GET", headers=UA)
-            with urllib.request.urlopen(req, timeout=12, context=ctx) as resp:
-                return url, resp.status, "ok-get"
-        except urllib.error.HTTPError as err:
-            return url, err.code, "http-error"
-        except Exception as err:
-            return url, 0, str(err)[:140]
+        req = urllib.request.Request(url, method=method, headers=UA)
+        with urllib.request.urlopen(req, timeout=15, context=ssl.create_default_context()) as resp:
+            return "ok", str(resp.status)
+    except urllib.error.HTTPError as err:
+        return ("gone" if err.code in GONE else "unsure"), f"HTTP {err.code}"
+    except urllib.error.URLError as err:
+        no_host = isinstance(err.reason, socket.gaierror) and err.reason.errno == socket.EAI_NONAME
+        return ("gone" if no_host else "unsure"), str(err.reason)[:120]
+    except Exception as err:  # e.g. a reset or a malformed response
+        return "unsure", (str(err) or type(err).__name__)[:120]
 
 
-def main() -> None:
-    urls = urls_from_bookmarks()
-    print(f"Checking {len(urls)} unique URLs…")
-    bad: list[tuple[str, int | str, str]] = []
-    ok = 0
+def check(url: str) -> tuple[str, str, str]:
+    status, detail = fetch(url, "HEAD")
+    if status != "ok":  # Some servers reject HEAD or answer it wrongly.
+        status, detail = fetch(url, "GET")
+    return url, status, detail
+
+
+def main() -> int:
+    todo = urls()
+    print(f"Checking {len(todo)} URLs", file=sys.stderr)
     with concurrent.futures.ThreadPoolExecutor(max_workers=16) as pool:
-        for url, code, note in pool.map(check, urls):
-            if str(note).startswith("ok"):
-                ok += 1
-            else:
-                bad.append((url, code, note))
-                print(f"BAD\t{code}\t{url}\t{note}")
-    print(f"Done. ok={ok} flagged={len(bad)} total={len(urls)}")
-    print("Note: 403/429 often mean bot-blocking, not a dead page.")
+        results = list(pool.map(check, todo))
+    for status, title in (("gone", "Gone: fix or remove"), ("unsure", "Check by hand")):
+        rows = [r for r in results if r[1] == status]
+        print(f"\n## {title} ({len(rows)})\n")
+        for url, _, detail in rows:
+            print(f"- {detail}: {url}")
+    gone = sum(r[1] == "gone" for r in results)
+    print(f"\n{sum(r[1] == 'ok' for r in results)} of {len(results)} responded normally.")
+    return 1 if gone else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

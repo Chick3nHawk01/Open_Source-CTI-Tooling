@@ -1,0 +1,605 @@
+{
+  "roles": [
+    {
+      "id": "soc",
+      "name": "SOC & Triage Analyst",
+      "mission": "Decide quickly whether an alert matters, and hand over enough context for someone to act.",
+      "questions": [
+        "Is this indicator malicious, benign, or just internet noise?",
+        "Have others seen it, and what is it linked to?",
+        "Does this need escalating, blocking, or closing?"
+      ],
+      "start": [
+        {
+          "url": "https://viz.greynoise.io/",
+          "why": "Rule out mass scanning before spending time on an IP"
+        },
+        {
+          "url": "https://www.virustotal.com/",
+          "why": "First verdict on a hash, domain, or IP; search, do not upload"
+        },
+        {
+          "url": "https://threatfox.abuse.ch/",
+          "why": "Tie the indicator to a malware family"
+        },
+        {
+          "url": "https://urlscan.io/",
+          "why": "See what a URL does without visiting it"
+        },
+        {
+          "url": "https://lolbas-project.github.io/",
+          "why": "Check whether that signed Windows binary is being abused"
+        },
+        {
+          "url": "https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/default.aspx",
+          "why": "Decode an unfamiliar Windows event ID"
+        }
+      ],
+      "templates": [
+        "flash-alert",
+        "request-for-information"
+      ]
+    },
+    {
+      "id": "hunter",
+      "name": "Threat Hunter",
+      "mission": "Turn intelligence into hypotheses and find what the alerts missed.",
+      "questions": [
+        "Which behaviours of relevant actors would we fail to detect today?",
+        "What does normal look like for this data source?",
+        "What infrastructure or tooling can we pivot on?"
+      ],
+      "start": [
+        {
+          "url": "https://threathunterplaybook.com/intro.html",
+          "why": "Structured, hypothesis-driven hunts to adapt"
+        },
+        {
+          "url": "https://attack.mitre.org/groups/",
+          "why": "Choose techniques from actors you care about"
+        },
+        {
+          "url": "https://github.com/OTRF/Security-Datasets",
+          "why": "Test hunt logic on recorded attack telemetry"
+        },
+        {
+          "url": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules",
+          "why": "Ready-made KQL hunts"
+        },
+        {
+          "url": "https://docs.velociraptor.app/exchange",
+          "why": "Endpoint hunt artifacts"
+        },
+        {
+          "url": "https://lots-project.com/",
+          "why": "Legitimate sites that attackers hide behind"
+        }
+      ],
+      "templates": [
+        "hunt-package",
+        "detection-request"
+      ]
+    },
+    {
+      "id": "detection",
+      "name": "Detection Engineer",
+      "mission": "Convert reported behaviour into tested, maintainable detections.",
+      "questions": [
+        "Which techniques matter most and are not covered?",
+        "Does the rule fire on the real behaviour, not just one sample?",
+        "What will the false positives be?"
+      ],
+      "start": [
+        {
+          "url": "https://github.com/SigmaHQ/sigma",
+          "why": "Check for an existing rule before writing one"
+        },
+        {
+          "url": "https://atomicredteam.io/",
+          "why": "Trigger the technique and prove the rule fires"
+        },
+        {
+          "url": "https://github.com/rabobank-cdc/DeTTECT",
+          "why": "Score data source and detection coverage"
+        },
+        {
+          "url": "https://car.mitre.org/analytics/",
+          "why": "Analytics mapped to techniques"
+        },
+        {
+          "url": "https://yarahq.github.io/",
+          "why": "Vetted YARA rule packages"
+        },
+        {
+          "url": "https://stratus-red-team.cloud/",
+          "why": "Validate cloud detections in a sandbox account"
+        }
+      ],
+      "templates": [
+        "detection-request",
+        "hunt-package"
+      ]
+    },
+    {
+      "id": "dfir",
+      "name": "Incident Responder & DFIR",
+      "mission": "Scope the intrusion, contain it, and feed what was learned back into intelligence.",
+      "questions": [
+        "What did the intruder do, in what order, and what is next?",
+        "Which known actor or malware does this resemble?",
+        "What must we look for across the rest of the estate?"
+      ],
+      "start": [
+        {
+          "url": "https://docs.velociraptor.app/",
+          "why": "Collect and hunt across endpoints"
+        },
+        {
+          "url": "https://github.com/Yamato-Security/hayabusa",
+          "why": "Fast Windows event log timeline"
+        },
+        {
+          "url": "https://jpcertcc.github.io/ToolAnalysisResultSheet/",
+          "why": "Traces that attacker tools leave in logs"
+        },
+        {
+          "url": "https://id-ransomware.malwarehunterteam.com/",
+          "why": "Identify a ransomware family from the note"
+        },
+        {
+          "url": "https://www.nomoreransom.org/",
+          "why": "Check for a free decryptor"
+        },
+        {
+          "url": "https://center-for-threat-informed-defense.github.io/attack-flow/",
+          "why": "Record the intrusion as a sequence of techniques"
+        }
+      ],
+      "templates": [
+        "post-incident-intelligence",
+        "flash-alert"
+      ]
+    },
+    {
+      "id": "malware",
+      "name": "Malware Analyst & Reverse Engineer",
+      "mission": "Explain what a sample does and extract what defenders can use.",
+      "questions": [
+        "What family is it, and is this variant new?",
+        "What are its capabilities, configuration, and C2?",
+        "What stable traits can we detect?"
+      ],
+      "start": [
+        {
+          "url": "https://bazaar.abuse.ch/",
+          "why": "Find related samples by family or tag"
+        },
+        {
+          "url": "https://malpedia.caad.fkie.fraunhofer.de/",
+          "why": "Family background and linked reporting"
+        },
+        {
+          "url": "https://tria.ge/",
+          "why": "Quick detonation and config extraction; public by default"
+        },
+        {
+          "url": "https://ghidra-sre.org/",
+          "why": "Disassemble and decompile"
+        },
+        {
+          "url": "https://malapi.io/",
+          "why": "What suspicious Windows API calls are used for"
+        },
+        {
+          "url": "https://yaraify.abuse.ch/",
+          "why": "Test and hunt with YARA rules"
+        }
+      ],
+      "templates": [
+        "malware-report",
+        "detection-request"
+      ]
+    },
+    {
+      "id": "vuln",
+      "name": "Vulnerability Intelligence Analyst",
+      "mission": "Tell the business which vulnerabilities to fix first, and why.",
+      "questions": [
+        "Is it being exploited, and by whom?",
+        "Are we exposed, and is it reachable?",
+        "What is the deadline and the fallback if we cannot patch?"
+      ],
+      "start": [
+        {
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "why": "Confirmed exploitation comes first"
+        },
+        {
+          "url": "https://www.vulncheck.com/kev",
+          "why": "Exploitation evidence beyond the CISA list"
+        },
+        {
+          "url": "https://www.first.org/epss/",
+          "why": "Likelihood of exploitation in the next 30 days"
+        },
+        {
+          "url": "https://www.cisa.gov/ssvc-calculator",
+          "why": "Turn evidence into a patching decision"
+        },
+        {
+          "url": "https://github.com/BushidoUK/Ransomware-Vulnerability-Matrix",
+          "why": "CVEs that ransomware crews use"
+        },
+        {
+          "url": "https://euvd.enisa.europa.eu/",
+          "why": "European vulnerability records"
+        }
+      ],
+      "templates": [
+        "vulnerability-assessment",
+        "flash-alert"
+      ]
+    },
+    {
+      "id": "actor",
+      "name": "Threat Actor & Intrusion Analyst",
+      "mission": "Track adversaries over time and make defensible attribution judgements.",
+      "questions": [
+        "Who is likely to target us, and how do they operate?",
+        "Is this activity one cluster or several?",
+        "What evidence would change our assessment?"
+      ],
+      "start": [
+        {
+          "url": "https://attack.mitre.org/groups/",
+          "why": "Baseline actor profiles and techniques"
+        },
+        {
+          "url": "https://malpedia.caad.fkie.fraunhofer.de/actors",
+          "why": "Aliases with linked reporting"
+        },
+        {
+          "url": "https://apt.etda.or.th/cgi-bin/aptgroups.cgi",
+          "why": "Cross-reference vendor names"
+        },
+        {
+          "url": "https://www.activeresponse.org/the-diamond-model/",
+          "why": "Cluster intrusions consistently"
+        },
+        {
+          "url": "https://orkl.eu/",
+          "why": "Search the back catalogue of reports"
+        },
+        {
+          "url": "https://validin.com/",
+          "why": "Pivot across DNS history and hosts"
+        }
+      ],
+      "templates": [
+        "actor-profile",
+        "intelligence-report"
+      ]
+    },
+    {
+      "id": "cybercrime",
+      "name": "Cybercrime & Dark Web Analyst",
+      "mission": "Watch criminal markets and extortion sites for threats to the organisation.",
+      "questions": [
+        "Are our data, access, or suppliers for sale?",
+        "Is the claim credible?",
+        "Which crews and services are rising or splintering?"
+      ],
+      "start": [
+        {
+          "url": "https://www.ransomware.live/",
+          "why": "Current leak-site claims"
+        },
+        {
+          "url": "https://www.ransomlook.io/",
+          "why": "Extortion group infrastructure"
+        },
+        {
+          "url": "https://github.com/fastfire/deepdarkCTI",
+          "why": "Where to look on forums and channels"
+        },
+        {
+          "url": "https://haveibeenpwned.com/DomainSearch",
+          "why": "Breach exposure for domains you own"
+        },
+        {
+          "url": "https://github.com/BushidoUK/Ransomware-Leaks",
+          "why": "Leaked internal chats show how crews work"
+        },
+        {
+          "url": "https://github.com/BushidoUK/Open-source-tools-for-CTI/blob/master/OPSEC%20essentials.md",
+          "why": "Read this before touching criminal sites"
+        }
+      ],
+      "templates": [
+        "flash-alert",
+        "source-evaluation"
+      ]
+    },
+    {
+      "id": "fraud",
+      "name": "Fraud & Brand Protection Analyst",
+      "mission": "Find impersonation, phishing, and scams, and get them taken down.",
+      "questions": [
+        "Who is impersonating us, and where?",
+        "How are the proceeds cashed out?",
+        "Which takedown route is fastest?"
+      ],
+      "start": [
+        {
+          "url": "https://dnstwister.report/",
+          "why": "Lookalike domains for your brand"
+        },
+        {
+          "url": "https://urlscan.io/",
+          "why": "Find pages that reuse your logo or assets"
+        },
+        {
+          "url": "https://crt.sh/",
+          "why": "Certificates issued for lookalike names"
+        },
+        {
+          "url": "https://ctid.mitre.org/fraud/",
+          "why": "Shared language for fraud techniques"
+        },
+        {
+          "url": "https://apwg.org/trendsreports/",
+          "why": "Phishing trends for context"
+        },
+        {
+          "url": "https://www.chainabuse.com/",
+          "why": "Check reported scam wallets"
+        }
+      ],
+      "templates": [
+        "takedown-request",
+        "flash-alert"
+      ]
+    },
+    {
+      "id": "strategic",
+      "name": "Strategic & Geopolitical Analyst",
+      "mission": "Explain what the threat landscape means for business decisions.",
+      "questions": [
+        "What is changing, and what does it mean for our plans?",
+        "How might a political event change our exposure?",
+        "How confident are we, and what would change our mind?"
+      ],
+      "start": [
+        {
+          "url": "https://www.odni.gov/files/documents/ICD/ICD-203.pdf",
+          "why": "Likelihood and confidence language"
+        },
+        {
+          "url": "https://www.cfr.org/cyber-operations/",
+          "why": "State-sponsored operations over time"
+        },
+        {
+          "url": "https://www.verizon.com/business/resources/reports/dbir/",
+          "why": "Base rates by sector"
+        },
+        {
+          "url": "https://www.weforum.org/publications/global-cybersecurity-outlook-2026/",
+          "why": "What executives already worry about"
+        },
+        {
+          "url": "https://ofac.treasury.gov/recent-actions",
+          "why": "New sanctions and designations"
+        },
+        {
+          "url": "https://www.disarm.foundation/framework",
+          "why": "Describe influence operations consistently"
+        }
+      ],
+      "templates": [
+        "executive-brief",
+        "intelligence-report"
+      ]
+    },
+    {
+      "id": "ot",
+      "name": "ICS/OT Threat Analyst",
+      "mission": "Protect physical processes, where safety and uptime limit the response.",
+      "questions": [
+        "Can this threat reach or affect the process?",
+        "Which vendors and firmware do we run?",
+        "What can be done without stopping production?"
+      ],
+      "start": [
+        {
+          "url": "https://attack.mitre.org/matrices/ics/",
+          "why": "OT-specific techniques"
+        },
+        {
+          "url": "https://www.cisa.gov/icsa",
+          "why": "Vendor and product advisories"
+        },
+        {
+          "url": "https://www.dragos.com/threat-groups/",
+          "why": "Actors known to target industry"
+        },
+        {
+          "url": "https://emb3d.mitre.org/",
+          "why": "Threat model for embedded devices"
+        },
+        {
+          "url": "https://www.shodan.io/",
+          "why": "Check whether your controllers are exposed"
+        },
+        {
+          "url": "https://www.nationalisacs.org/member-isacs-3",
+          "why": "Find your sector's sharing group"
+        }
+      ],
+      "templates": [
+        "vulnerability-assessment",
+        "flash-alert"
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud & Identity Threat Analyst",
+      "mission": "Track attacks on cloud platforms, identities, and build pipelines.",
+      "questions": [
+        "Which identity or token abuse would we miss?",
+        "Which cloud logs prove or disprove this?",
+        "Which third-party integrations widen our exposure?"
+      ],
+      "start": [
+        {
+          "url": "https://attack.mitre.org/matrices/enterprise/cloud/",
+          "why": "Cloud and identity techniques"
+        },
+        {
+          "url": "https://threats.wiz.io/",
+          "why": "Real cloud incidents and actors"
+        },
+        {
+          "url": "https://hackingthe.cloud/",
+          "why": "How the attacks work"
+        },
+        {
+          "url": "https://stratus-red-team.cloud/",
+          "why": "Reproduce them safely"
+        },
+        {
+          "url": "https://github.com/rung/threat-matrix-cicd",
+          "why": "Pipeline threats"
+        },
+        {
+          "url": "https://github.com/trufflesecurity/trufflehog",
+          "why": "Find leaked secrets before others do"
+        }
+      ],
+      "templates": [
+        "hunt-package",
+        "detection-request"
+      ]
+    },
+    {
+      "id": "engineer",
+      "name": "CTI Engineer",
+      "mission": "Move intelligence between sources, platforms, and controls without losing context.",
+      "questions": [
+        "Which feeds earn their place?",
+        "Do confidence, TLP, and expiry survive every hop?",
+        "What breaks when a source changes?"
+      ],
+      "start": [
+        {
+          "url": "https://www.misp-project.org/",
+          "why": "Open source sharing platform"
+        },
+        {
+          "url": "https://filigran.io/solutions/open-cti/",
+          "why": "STIX-native knowledge base"
+        },
+        {
+          "url": "https://oasis-open.github.io/cti-documentation/",
+          "why": "STIX and TAXII specifications"
+        },
+        {
+          "url": "https://github.com/oasis-open/cti-python-stix2",
+          "why": "Build STIX objects in code"
+        },
+        {
+          "url": "https://github.com/intelowlproject/IntelOwl",
+          "why": "One API for many enrichment sources"
+        },
+        {
+          "url": "https://github.com/Bert-JanP/Open-Source-Threat-Intel-Feeds",
+          "why": "Candidate feeds to evaluate"
+        }
+      ],
+      "templates": [
+        "collection-plan",
+        "source-evaluation"
+      ]
+    },
+    {
+      "id": "redteam",
+      "name": "Red Team & Adversary Emulation",
+      "mission": "Test defences against the way relevant adversaries behave.",
+      "questions": [
+        "Which actor and scenario are realistic for us?",
+        "Which techniques are supported by evidence?",
+        "What should the blue team have seen?"
+      ],
+      "start": [
+        {
+          "url": "https://attack.mitre.org/groups/",
+          "why": "Select techniques with cited evidence"
+        },
+        {
+          "url": "https://atomicredteam.io/",
+          "why": "Small tests for single techniques"
+        },
+        {
+          "url": "https://center-for-threat-informed-defense.github.io/attack-flow/",
+          "why": "Plan the scenario as a sequence"
+        },
+        {
+          "url": "https://github.com/BushidoUK/Russian-APT-Tool-Matrix",
+          "why": "Tools that real actors use"
+        },
+        {
+          "url": "https://www.ecb.europa.eu/pub/pdf/annex/ecb.tiber_targeted_threat_intelligence_report_guidance_2025.en.pdf",
+          "why": "Threat intelligence for regulated testing"
+        },
+        {
+          "url": "https://atlas.mitre.org/",
+          "why": "Techniques against AI systems"
+        }
+      ],
+      "templates": [
+        "actor-profile",
+        "detection-request"
+      ]
+    },
+    {
+      "id": "lead",
+      "name": "CTI Lead & Programme Manager",
+      "mission": "Make sure the team answers the questions that decision-makers have.",
+      "questions": [
+        "Whose decisions do we support, and which ones?",
+        "Which requirements have no collection behind them?",
+        "What changed because of our work?"
+      ],
+      "start": [
+        {
+          "url": "https://cti-cmm.org/",
+          "why": "Assess maturity and choose metrics"
+        },
+        {
+          "url": "https://github.com/redhat-infosec/priority-intelligence-requirements-dev",
+          "why": "Run a PIR process"
+        },
+        {
+          "url": "https://www.first.org/global/sigs/cti/",
+          "why": "Curriculum and team guidance"
+        },
+        {
+          "url": "https://www.first.org/tlp/",
+          "why": "Sharing labels everyone must know"
+        },
+        {
+          "url": "https://www.sans.org/research/cyber-threat-intelligence-report",
+          "why": "Benchmark against other teams"
+        },
+        {
+          "url": "https://center-for-threat-informed-defense.github.io/cti-blueprints/",
+          "why": "Standard report formats"
+        }
+      ],
+      "templates": [
+        "intelligence-requirements",
+        "collection-plan",
+        "stakeholder-feedback"
+      ]
+    }
+  ]
+}

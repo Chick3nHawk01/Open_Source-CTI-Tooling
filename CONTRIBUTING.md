@@ -1,41 +1,63 @@
 # Contributing
 
-Thanks for helping keep this CTI bookmark set useful for hunters and analysts.
+Thanks for helping keep this set useful across threat intelligence roles.
 
 ## Where to edit
 
-| File | Purpose |
-|------|---------|
-| `cti-bookmarks.html` | Source of truth for Netscape-format browser import |
-| `cti-bookmarks-console.html` | Browser console UI (embeds a JSON copy of the same links) |
-| `README.md` | Folder overview for GitHub readers |
+| Edit this | To change |
+|-----------|-----------|
+| `data/bookmarks.json` | Links, folders, and tags |
+| `data/roles.json` | Role descriptions and starter kits |
+| `data/kinds.json` | The **Use for** labels |
+| `src/console.html`, `src/ioc.js` | The console and IOC lookup |
+| `templates/`, `docs/TRADECRAFT.md` | Templates and tradecraft reference |
 
-When you add, rename, or remove a link, update **both** HTML files so import and console stay in sync.
+**Do not edit** `cti-bookmarks.html`, `cti-bookmarks-console.html`, `docs/ROLES.md`, or the index in `README.md`. They are generated, and CI fails if they do not match the data.
 
 ## Adding a bookmark
 
-1. Pick the right pillar folder: **Operational**, **Tactical**, **Strategic**, or **Tools**.
-2. Place it in the closest existing subcategory (create a new subcategory only if nothing fits).
-3. Use a short display name, a stable HTTPS URL when possible, and a one-line description of *why* a hunter would open it.
-4. Mirror the same entry in `cti-bookmarks-console.html` inside the embedded `DATA` array (`pillar` → `categories` → `links` with `name`, `url`, `host`, `blurb`).
-5. Open the console locally and confirm search / **Use for** still make sense.
+Add one line to the closest folder in `data/bookmarks.json`:
 
-## Console extras (no sync needed)
+```json
+{"name": "Example", "url": "https://example.com/", "blurb": "What it is for, in a few words"}
+```
 
-Stars live in the browser (`localStorage`). Hunters can **Export** / **Import** JSON from the toolbar to move stars between machines. Keyboard shortcuts are listed under **?** in the console.
+A link takes `kind` and `roles` from its folder. Add these only when needed:
+
+| Field | Meaning |
+|-------|---------|
+| `kind` | Replaces the folder's **Use for** label |
+| `roles` | Adds roles to those of the folder |
+| `exposure` | `shared` if submissions may be seen by others, `active` if it connects to the target |
+| `formerly` | Old URLs for a link that moved, so that people keep their stars |
+
+Then rebuild and test (Python 3.9+ and Node 20+, no packages to install):
+
+```bash
+python scripts/build.py
+```
+
+```bash
+node --test tests/*.test.js
+```
+
+## What belongs here
+
+- It helps someone in a listed role do a specific task, and the description says which.
+- It is free, or useful without paying. Say so in the description if it needs an account or licence.
+- The link goes to the thing described, not a home page or a list that contains it.
+- It is not already covered by a better entry.
 
 ## Link health
-
-Prefer fixing a moved page over deleting a useful resource. Automated HTTP checks often false-flag bot-protected sites (403/429); treat those as live unless a human browser also fails.
-
-A lightweight checker used for this repo:
 
 ```bash
 python scripts/check_links.py
 ```
 
+This runs weekly in CI. It fails only for pages that are clearly gone (404, 410, or a domain that no longer resolves). Many CTI sites block automated clients, so 403, 429, and timeouts are listed for a person to check. Prefer fixing a moved page to deleting a useful resource.
+
 ## Pull requests
 
-- One concern per PR when practical (links, console UX, or docs).
-- Describe what changed and how you verified it (browser import and/or console open).
-- Suggested license for contributions is MIT (see `LICENSE`).
+- Keep to one concern per PR where practical.
+- Say what changed and how you checked it.
+- Contributions are licensed under MIT (see `LICENSE`).
