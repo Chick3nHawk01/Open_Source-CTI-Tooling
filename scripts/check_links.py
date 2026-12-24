@@ -11,6 +11,7 @@ import json
 import socket
 import ssl
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -49,6 +50,11 @@ def check(url: str) -> tuple[str, str, str]:
     status, detail = fetch(url, "HEAD")
     if status != "ok":  # Some servers reject HEAD or answer it wrongly.
         status, detail = fetch(url, "GET")
+    if status == "gone":  # Overloaded sites can return a stray 404, so confirm it.
+        time.sleep(10)
+        status, second = fetch(url, "GET")
+        if status != "gone":
+            status, detail = "unsure", f"{detail}, then {second}"
     return url, status, detail
 
 
