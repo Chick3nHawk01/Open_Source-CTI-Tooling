@@ -1,0 +1,17 @@
+name: Link health
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check links
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 scripts/check_links.py | tee -a "$GITHUB_STEP_SUMMARY"

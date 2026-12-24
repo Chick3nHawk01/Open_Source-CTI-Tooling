@@ -1,0 +1,21 @@
+{
+  "enrich": {"label": "Enrich", "tip": "Look up an indicator for a verdict or context"},
+  "sandbox": {"label": "Malware", "tip": "Detonate, inspect, or obtain samples"},
+  "infra": {"label": "Infra", "tip": "Pivot across DNS, certificates, ASNs, and hosts"},
+  "osint": {"label": "OSINT", "tip": "Research people, organisations, leaks, and hidden services"},
+  "feed": {"label": "Feed", "tip": "Live indicators, blocklists, and leak-site claims"},
+  "actor": {"label": "Actor", "tip": "Threat actor and malware family profiles"},
+  "vuln": {"label": "Vuln", "tip": "Vulnerabilities, exploitation evidence, and patch priority"},
+  "detect": {"label": "Detect", "tip": "Detection rules, hunts, and validation"},
+  "ttp": {"label": "TTP", "tip": "How attacker techniques work"},
+  "tool": {"label": "Tool", "tip": "Software you run yourself"},
+  "platform": {"label": "Platform", "tip": "Threat intelligence platforms, case management, and libraries"},
+  "advisory": {"label": "Advisory", "tip": "Government and CERT alerts"},
+  "report": {"label": "Report", "tip": "News, research, and published reports"},
+  "policy": {"label": "Policy", "tip": "Geopolitics, law, sanctions, and influence operations"},
+  "spec": {"label": "Framework", "tip": "Frameworks, standards, and controls"},
+  "tradecraft": {"label": "Tradecraft", "tip": "Analytic method, requirements, and reporting"},
+  "ai": {"label": "AI", "tip": "AI-assisted analysis and threats to AI systems"},
+  "ref": {"label": "Reference", "tip": "Directories, lookups, and curated lists"},
+  "lab": {"label": "Lab", "tip": "Training, datasets, and practice environments"}
+}
